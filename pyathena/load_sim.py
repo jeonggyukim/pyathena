@@ -259,7 +259,15 @@ class LoadSim(LoadSimBase):
             # TODO(SMOON) Make DerivedFields work with athena++
             self.dfi = DerivedFields(self.par).dfi
         elif self.athena_variant == 'athena++':
-            self.u = Units(kind='custom', units_dict=self.par['units'])
+            if 'units' in self.par:
+                self.u = Units(kind='custom', units_dict=self.par['units'])
+            else:
+                # No <units> block (e.g., problem generators that set units
+                # internally and only print them to stdout); fall back to
+                # the `units` argument.
+                self.logger.warning('<units> block not found in par. '
+                                    'Using the `units` argument instead.')
+                self.u = units
 
     def __getattr__(self, name):
         # Called only when normal attribute lookup fails. Falls back to the
