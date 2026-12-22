@@ -23,7 +23,7 @@ dependencies = [
     "cmasher",
     "cmocean",
     "jupyter-book",
-    "docutils==0.17.1",
+    "docutils==0.23.1",
     "tqdm",
     "periodictable",
     "inherit_docstring",
